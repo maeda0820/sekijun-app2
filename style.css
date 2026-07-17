@@ -1,0 +1,108 @@
+:root{--bg:#f1f5f9;--ink:#0f172a;--muted:#64748b;--line:#cbd5e1;--blue:#2563eb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;padding-bottom:env(safe-area-inset-bottom)}header{background:#0f172a;color:white;padding:calc(18px + env(safe-area-inset-top)) 18px 14px}header h1{margin:3px 0 0}header small{opacity:.6;letter-spacing:.14em}main{max-width:760px;margin:auto;padding:12px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.tab{background:white;color:var(--muted)}.tab.active{background:var(--blue);color:white}.view{display:none}.view.active{display:block}.card{background:white;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 22px #0f172a0d}.card h2{margin-top:0}.card p,#count{color:var(--muted);font-size:13px;line-height:1.6}textarea,input,select{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:white}textarea{min-height:240px}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-size:13px;font-weight:700;display:block;margin-bottom:10px}label input,label select{margin-top:6px}button{border:0;border-radius:12px;padding:12px 15px;font-size:15px;font-weight:800;background:#e2e8f0}.primary{background:var(--blue);color:white}.full{width:100%;margin-top:12px}.stage{text-align:center;background:#334155;color:white;border-radius:10px;padding:8px;margin-bottom:16px;font-size:12px;font-weight:800}#grid{display:grid;gap:8px;overflow-x:auto}.seat{min-width:62px;min-height:70px;padding:6px;background:#e2e8f0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.seat.assigned{background:#dbeafe;color:#1e3a8a}.seat.fixed{background:#fef3c7;border:2px solid #f59e0b;color:#78350f}.seat small{opacity:.65}.seat b{word-break:break-word}.center{text-align:center;min-height:220px;display:grid;place-items:center}#result{font-size:36px;font-weight:900;color:var(--blue)}.spinner{width:54px;height:54px;border:6px solid #dbeafe;border-top-color:var(--blue);border-radius:50%;animation:s .8s linear infinite;margin:auto}.hidden{display:none}@keyframes s{to{transform:rotate(360deg)}}dialog{border:0;border-radius:18px;padding:0;width:min(92vw,460px)}dialog::backdrop{background:#0f172a99}.dialog{padding:18px}.check{display:flex;gap:10px;align-items:center}.check input{width:22px;height:22px;margin:0}@media(max-width:420px){button{flex:1}.card{padding:14px}}
+
+/* v4：上部の「席を決める」切り替えボタンを小さくする */
+nav {
+  grid-template-columns: 1fr .62fr 1fr;
+}
+.tab[data-v="seats"] {
+  align-self: center;
+  padding: 7px 4px;
+  font-size: 12px;
+  line-height: 1.15;
+  min-height: 34px;
+}
+
+/* v4：発表画面下部の抽選・リセット操作 */
+#reveal.view.active {
+  padding-bottom: 155px;
+}
+.reveal-controls {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  width: max-content;
+}
+#reveal.view.active .reveal-controls {
+  display: flex;
+}
+#revealBtn.reveal-circle {
+  width: 108px;
+  height: 108px;
+  min-width: 108px;
+  max-width: 108px;
+  min-height: 108px;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  border-radius: 50%;
+  border: 6px solid rgba(255,255,255,.96);
+  background: #2563eb;
+  color: #fff;
+  box-shadow: 0 14px 34px rgba(15,23,42,.32), 0 6px 16px rgba(37,99,235,.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.25;
+  -webkit-tap-highlight-color: transparent;
+}
+#resetRevealBtn.reset-circle {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  max-width: 58px;
+  min-height: 58px;
+  margin: 0 0 5px;
+  padding: 0;
+  flex: none;
+  border-radius: 50%;
+  border: 4px solid rgba(255,255,255,.96);
+  background: #475569;
+  color: #fff;
+  box-shadow: 0 9px 22px rgba(15,23,42,.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.18;
+  -webkit-tap-highlight-color: transparent;
+}
+#revealBtn.reveal-circle:active,
+#resetRevealBtn.reset-circle:active {
+  transform: scale(.94);
+}
+@media (max-width: 420px) {
+  #reveal.view.active {
+    padding-bottom: 145px;
+  }
+  .reveal-controls {
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+  #revealBtn.reveal-circle {
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+    max-width: 100px;
+    min-height: 100px;
+    font-size: 15px;
+  }
+  #resetRevealBtn.reset-circle {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    max-width: 54px;
+    min-height: 54px;
+    font-size: 9px;
+  }
+}
